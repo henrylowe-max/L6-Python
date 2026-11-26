@@ -1,0 +1,18 @@
+hashTable = [["-1" for _ in range(2)] for _ in range(523)]
+
+def Hash(key):
+    sum = 0
+    for i in range(len(key)):
+        sum = sum + (ord(key[i]) * ord(key[i]))
+    hash = sum % 523
+    return hash
+for _ in range(3):
+    English = str(input("enter english word: "))
+    French = str(input("enter French word: "))
+    Index = Hash(English)
+    hashTable[Index][0] = English
+    hashTable[Index][1] = French
+
+
+
+print(hashTable)
